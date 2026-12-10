@@ -43,6 +43,18 @@
 
   <title>SupplyChainClue by DuurveX-Tech</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // Always load the newest portal: drop any saved copy from older versions.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        if (!regs.length) return;
+        Promise.all(regs.map(function (r) { return r.unregister(); }))
+          .then(function () { return window.caches ? caches.keys() : []; })
+          .then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k); })); })
+          .then(function () { location.reload(); });
+      });
+    }
+  </script>
 </head>
 <body>
   <!--
@@ -53,6 +65,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=ca27d25" async></script>
 </body>
 </html>
